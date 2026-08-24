@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= LOGIN PAGE ================= -->
+
+    <div id="loginPage" class="login-page">
+
+        <div class="login-box">
+
+            <div class="login-logo">
+                🎓
+            </div>
+
+            <h1>Student Management</h1>
+
+            <p class="login-subtitle">
+                Login to continue
+            </p>
+
+            <form onsubmit="login(event)">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username"
+                    required
+                >
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Login
+                </button>
+
+                <p id="loginError"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN SYSTEM ================= -->
+
+    <div id="mainSystem" class="hidden">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                🎓 StudentMS
+            </div>
+
+            <button onclick="showDashboard()">
+                🏠 Dashboard
+            </button>
+
+            <button onclick="showStudents()">
+                👨‍🎓 Students
+            </button>
+
+            <button onclick="showAddStudent()">
+                ➕ Add Student
+            </button>
+
+            <button onclick="showSettings()">
+                ⚙️ Settings
+            </button>
+
+            <button onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main">
+
+            <!-- HEADER -->
+
+            <header class="header">
+
+                <div>
+                    <h2>
+                        STUDENT MANAGEMENT SYSTEM
+                    </h2>
+
+                    <p>
+                        Manage students and academic records
+                    </p>
+                </div>
+
+                <div class="admin">
+                    👤 <b>Nagaraju</b>
+                </div>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section id="dashboard" class="page">
+
+                <h1>
+                    Welcome to Student Management
+                </h1>
+
+                <p class="description">
+                    Manage student information from one place.
+                </p>
+
+
+                <div class="cards">
+
+                    <div class="card">
+
+                        <div class="icon blue">
+                            👨‍🎓
+                        </div>
+
+                        <div>
+                            <p>Total Students</p>
+                            <h2 id="totalStudents">0</h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="icon purple">
+                            📚
+                        </div>
+
+                        <div>
+                            <p>Total Courses</p>
+                            <h2>5</h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="icon green">
+                            ✅
+                        </div>
+
+                        <div>
+                            <p>Active Students</p>
+                            <h2 id="activeStudents">0</h2>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT STUDENTS -->
+
+                <div class="box">
+
+                    <div class="box-header">
+
+                        <div>
+                            <h2>Recent Students</h2>
+
+                            <p>
+                                Recently added students
+                            </p>
+                        </div>
+
+                        <button
+                            class="blue-button"
+                            onclick="showStudents()"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Course</th>
+                                    <th>Email</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recentTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= STUDENTS ================= -->
+
+            <section id="students" class="page">
+
+                <div class="title-row">
+
+                    <div>
+
+                        <h1>Students</h1>
+
+                        <p class="description">
+                            Manage all students
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="blue-button"
+                        onclick="showAddStudent()"
+                    >
+                        + Add Student
+                    </button>
+
+                </div>
+
+
+                <input
+                    type="text"
+                    id="search"
+                    class="search"
+                    placeholder="🔍 Search student..."
+                    onkeyup="searchStudents()"
+                >
+
+
+                <div class="box">
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Course</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="studentTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= ADD STUDENT ================= -->
+
+            <section id="addStudent" class="page">
+
+                <h1>
+                    Add Student
+                </h1>
+
+                <p class="description">
+                    Enter student details
+                </p>
+
+
+                <div class="form-box">
+
+                    <form onsubmit="addStudent(event)">
+
+                        <label>
+                            Student Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter student name"
+                            required
+                        >
+
+
+                        <label>
+                            Course
+                        </label>
+
+                        <select id="course" required>
+
+                            <option value="">
+                                Select Course
+                            </option>
+
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="MECH">MECH</option>
+                            <option value="CIVIL">CIVIL</option>
+
+                        </select>
+
+
+                        <label>
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter email"
+                            required
+                        >
+
+
+                        <label>
+                            Phone
+                        </label>
+
+                        <input
+                            type="text"
+                            id="phone"
+                            placeholder="Enter phone"
+                            required
+                        >
+
+
+                        <label>
+                            Address
+                        </label>
+
+                        <textarea
+                            id="address"
+                            placeholder="Enter address"
+                        ></textarea>
+
+
+                        <div class="form-buttons">
+
+                            <button
+                                type="submit"
+                                class="blue-button"
+                            >
+                                Add Student
+                            </button>
+
+                            <button
+                                type="reset"
+                                class="gray-button"
+                            >
+                                Clear
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= SETTINGS ================= -->
+
+            <section id="settings" class="page">
+
+                <h1>
+                    Settings
+                </h1>
+
+                <p class="description">
+                    Manage system settings
+                </p>
+
+
+                <div class="box settings">
+
+                    <h2>
+                        Student Management System
+                    </h2>
+
+                    <p>
+                        Logged in as:
+                        <strong>Nagaraju</strong>
+                    </p>
+
+                    <p>
+                        Version: 1.0
+                    </p>
+
+                    <button
+                        class="red-button"
+                        onclick="clearStudents()"
+                    >
+                        Clear All Student Data
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
